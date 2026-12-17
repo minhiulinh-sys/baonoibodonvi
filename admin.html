@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin – Báo Quân đội nhân dân</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
+</head>
+<body>
+  <header class="top-header">
+    <div class="banner">
+      <img src="https://file3.qdnd.vn/data/images/0/2026/08/14/upload_2288/1%20kiem%20tra%20ky%20thuat%20phan%20cap%20chat%20luong%20va%20sua%20chua.jpg?dpi=150&amp;quality=100&amp;w=870" alt="Xưởng X79 - Cục Hậu cần-Kỹ thuật, Quân khu 1">
+    </div>
+    <div class="flag-bg">
+      <div class="logo">
+        <span class="title">Xưởng X79, Cục Hậu cần-Kỹ thuật, Quân khu 1</span>
+      </div>
+      <p class="slogan">Tác Giả Trang Báo: Lê Thanh Huyền</p>
+    </div>
+  </header>
+
+  <p id="adminAuthStatus" class="container" role="status" aria-live="polite"></p>
+  <div class="container">
+    <button class="btn btn-secondary" type="button" id="adminLogout">Đăng xuất</button>
+  </div>
+  <main id="adminApp" hidden>
+  <div class="container">
+    <section class="daily-admin">
+      <h2>Bản tin theo ngày</h2>
+      <p>Tự động lấy một tin thế giới, một tin trong nước và một tin thể thao. Tin đơn vị là tùy chọn.</p>
+      <label for="dailyDate">Ngày đăng</label>
+      <input type="date" id="dailyDate">
+      <div class="daily-admin-actions">
+        <button class="btn" type="button" id="refreshDailyNews">Tự động cập nhật &amp; đăng</button>
+        <button class="btn btn-secondary" type="button" id="saveDailyNews">Lưu / đăng bản tin</button>
+      </div>
+      <p id="dailyAdminStatus" role="status" aria-live="polite"></p>
+      <div id="dailyAdminPreview"></div>
+      <h3>Tin đơn vị (không bắt buộc)</h3>
+      <input type="text" id="unitNewsTitle" placeholder="Tiêu đề tin đơn vị">
+      <textarea id="unitNewsBody" placeholder="Nội dung tin đơn vị"></textarea>
+      <textarea id="unitNewsImages" placeholder="Link ảnh (mỗi dòng một link)"></textarea>
+    </section>
+
+    <section class="daily-admin">
+      <h2>Bản tin tổng hợp tuần / tháng</h2>
+      <p>Chọn khoảng ngày bất kỳ rồi chọn loại bản tin. Mỗi mục gồm 2 tin trong khoảng đó; tin đã dùng ở bản tin tuần/tháng khác sẽ bị loại. Nếu RSS không còn đủ tin mới, hệ thống sẽ không đăng kỳ đó.</p>
+      <div class="digest-date-range">
+        <div>
+          <label for="digestStartDate">Từ ngày</label>
+          <input type="date" id="digestStartDate">
+        </div>
+        <div>
+          <label for="digestEndDate">Đến ngày</label>
+          <input type="date" id="digestEndDate">
+        </div>
+      </div>
+      <div class="daily-admin-actions">
+        <button class="btn" type="button" id="publishWeeklyDigest">Tạo &amp; đăng bản tin tuần</button>
+        <button class="btn" type="button" id="publishMonthlyDigest">Tạo &amp; đăng bản tin tháng</button>
+      </div>
+      <p id="digestAdminStatus" role="status" aria-live="polite"></p>
+      <div id="digestAdminPreview"></div>
+      <h3>Các kỳ đã đăng</h3>
+      <div id="digestAdminArchive"></div>
+    </section>
+
+    <h2>Soạn bài mới</h2>
+    <input type="text" id="newTitle" placeholder="Tiêu đề bài báo">
+    <input type="text" id="newImage" placeholder="URL ảnh minh họa (hoặc để trống)">
+    <textarea id="newBody" placeholder="Nội dung bài viết"></textarea>
+    <select id="newCategory">
+      <option value="Tin Thế Giới">Tin Thế Giới</option>
+      <option value="Tin Trong Nước">Tin Trong Nước</option>
+      <option value="Tin LLVT">Tin LLVT</option>
+      <option value="Tin Đơn Vị">Tin Đơn Vị</option>
+    </select>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn" onclick="saveArticle()">Đăng bài</button>
+      <button class="btn" onclick="resetForm()">Làm mới</button>
+    </div>
+
+    <hr>
+    <h2>Danh sách bài viết</h2>
+    <div id="adminList"></div>
+  </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="admin-auth.js"></script>
+  <script src="daily-news.js"></script>
+  <script> showAdminArticles("adminList"); </script>
+</body>
+</html>

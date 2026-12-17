@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="app-config.js"></script>
+  <style>
+    .login-container { max-width:400px; margin:100px auto; padding:30px; background:#fff; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+    h2 { color:#c8102e; text-align:center; margin-bottom:20px; }
+    input { width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:6px; }
+    button { width:100%; padding:12px; background:#c8102e; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+    button:hover { background:#a80d24; }
+    #msg { color:red; text-align:center; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="banner">
+      <img src="https://file3.qdnd.vn/data/images/0/2026/08/14/upload_2288/1%20kiem%20tra%20ky%20thuat%20phan%20cap%20chat%20luong%20va%20sua%20chua.jpg?dpi=150&amp;quality=100&amp;w=870" alt="Xưởng X79 - Cục Hậu cần-Kỹ thuật, Quân khu 1">
+    </div>
+    <div class="flag-bg">
+      <div class="logo">
+        <span class="title">Xưởng X79, Cục Hậu cần-Kỹ thuật, Quân khu 1</span>
+      </div>
+      <p class="slogan">Tác Giả Trang Báo: Lê Thanh Huyền</p>
+    </div>
+  </header>
+
+  <div class="login-container">
+    <h2>Đăng nhập</h2>
+    <form id="loginForm">
+      <input type="email" id="username" placeholder="Email quản trị" autocomplete="username" required>
+      <input type="password" id="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+      <button type="submit">Đăng nhập</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+      msg.textContent = "Đang đăng nhập...";
+      try {
+        await firebase.auth().signInWithEmailAndPassword(user, pass);
+        window.location.href = "admin.html";
+      } catch (error) {
+        if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
+          msg.textContent = "Email hoặc mật khẩu không đúng.";
+        } else if (error.code === "auth/too-many-requests") {
+          msg.textContent = "Đăng nhập bị tạm khóa do thử quá nhiều lần. Vui lòng thử lại sau.";
+        } else {
+          msg.textContent = `Không thể đăng nhập: ${error.message}`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
