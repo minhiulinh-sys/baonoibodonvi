@@ -1,6 +1,6 @@
 const FEEDS = {
-  world: "https://vnexpress.net/rss/the-gioi.rss",
-  domestic: "https://vnexpress.net/rss/thoi-su.rss",
+  world: "https://www.qdnd.vn/rss/quoc-te.rss",
+  domestic: "https://www.qdnd.vn/rss/trong-nuoc.rss",
   sports: "https://vnexpress.net/rss/the-thao.rss"
 };
 

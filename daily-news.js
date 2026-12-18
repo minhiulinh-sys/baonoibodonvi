@@ -1,8 +1,8 @@
 (function () {
   const categories = [
-    { key: "world", title: "Tin thế giới" },
-    { key: "domestic", title: "Tin trong nước" },
-    { key: "sports", title: "Tin thể thao" }
+    { key: "world", title: "Tin thế giới", source: "Quân đội nhân dân" },
+    { key: "domestic", title: "Tin trong nước", source: "Quân đội nhân dân" },
+    { key: "sports", title: "Tin thể thao", source: "VnExpress" }
   ];
 
   function localDateString(date) {
@@ -125,7 +125,7 @@
         title: extractText(childText("title")),
         summary: extractText(rawContent).slice(0, 700),
         url: safeHttpUrl(childText("link")),
-        source: extractText(sourceNode && sourceNode.textContent || "VnExpress"),
+        source: extractText(sourceNode && sourceNode.textContent || category.source),
         publishedAt: childText("pubDate"),
         images: extractImages(imageMetadata)
       };
